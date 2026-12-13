@@ -1,0 +1,181 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+        <TextView
+            android:id="@+id/heading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/SectionTitle"
+            android:text="确认图片" />
+        <ImageView
+            android:id="@+id/photo"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:background="#E7EEE9"
+            android:scaleType="fitCenter"
+            android:contentDescription="待识别图片" />
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="8dp"
+            android:accessibilityLiveRegion="polite" />
+        <Button
+            android:id="@+id/confirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/PrimaryAction"
+            android:text="使用这张图片"
+            android:enabled="false" />
+        <LinearLayout
+            android:id="@+id/options"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="识别模式"
+                style="@style/SectionTitle" />
+            <RadioGroup
+                android:id="@+id/modes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <RadioButton
+                    android:id="@+id/local"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="本地检测"
+                    android:checked="true" />
+                <RadioButton
+                    android:id="@+id/cloud"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="云端检测" />
+                <RadioButton
+                    android:id="@+id/hybrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="混合检测" />
+                <RadioButton
+                    android:id="@+id/automatic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="动态决策" />
+            </RadioGroup>
+            <TextView
+                android:id="@+id/availability"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#176555"
+                android:accessibilityLiveRegion="polite" />
+            <Button
+                android:id="@+id/expand"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="展开 OCR 参数" />
+            <LinearLayout
+                android:id="@+id/parameters"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/resizeLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <SeekBar
+                    android:id="@+id/resize"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="36dp" />
+                <TextView
+                    android:id="@+id/paddingLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <SeekBar
+                    android:id="@+id/padding"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="36dp" />
+                <TextView
+                    android:id="@+id/scoreLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <SeekBar
+                    android:id="@+id/score"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="36dp" />
+                <TextView
+                    android:id="@+id/thresholdLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <SeekBar
+                    android:id="@+id/threshold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="36dp" />
+                <TextView
+                    android:id="@+id/unclipLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <SeekBar
+                    android:id="@+id/unclip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="36dp" />
+                <CheckBox
+                    android:id="@+id/angle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="文字方向检测"
+                    android:checked="true" />
+                <CheckBox
+                    android:id="@+id/majority"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="采用多数文字方向"
+                    android:checked="true" />
+            </LinearLayout>
+            <Button
+                android:id="@+id/recognize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="开始识别"
+                style="@style/PrimaryAction" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/output"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <TextView
+                android:id="@+id/recognizedText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textIsSelectable="true"
+                android:paddingBottom="16dp" />
+            <Button
+                android:id="@+id/again"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="调整参数并重新识别" />
+        </LinearLayout>
+        <Button
+            android:id="@+id/back"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="返回首页" />
+    </LinearLayout>
+</ScrollView>

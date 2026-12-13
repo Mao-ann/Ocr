@@ -1,0 +1,22 @@
+<resources>
+    <style name="ReaderTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorAccent">#176555</item>
+        <item name="colorControlActivated">#176555</item>
+        <item name="android:statusBarColor">#184A40</item>
+        <item name="android:windowBackground">#F6F8F5</item>
+        <item name="android:textColorPrimary">#182D28</item>
+    </style>
+    <style name="SectionTitle">
+        <item name="android:textColor">#182D28</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+    <style name="PrimaryAction" parent="Widget.AppCompat.Button.Colored">
+        <item name="backgroundTint">#176555</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+</resources>
