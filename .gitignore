@@ -6,3 +6,7 @@ local.properties
 *.iml
 *.keystore
 *.jks
+.venv/
+__pycache__/
+*.pyc
+server/logs/
