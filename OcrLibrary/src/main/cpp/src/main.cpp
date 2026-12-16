@@ -68,6 +68,69 @@ Java_com_benjaminwan_ocrlibrary_OcrEngine_detect(JNIEnv *env, jobject thiz, jobj
     return OcrResultUtils(env, ocrResult, output).getJObject();
 }
 
+extern "C"
+JNIEXPORT jobject JNICALL
+Java_com_benjaminwan_ocrlibrary_OcrEngine_detectAndCrop(JNIEnv *env, jobject thiz, jobject input,
+                                                        jint padding, jint maxSideLen,
+                                                        jfloat boxScoreThresh, jfloat boxThresh,
+                                                        jfloat unClipRatio) {
+    cv::Mat imgRGBA, imgBGR;
+    bitmapToMat(env, input, imgRGBA);
+    cv::cvtColor(imgRGBA, imgBGR, cv::COLOR_RGBA2BGR);
+
+    int originMaxSide = (std::max)(imgBGR.cols, imgBGR.rows);
+    int resize;
+    if (maxSideLen <= 0 || maxSideLen > originMaxSide) {
+        resize = originMaxSide;
+    } else {
+        resize = maxSideLen;
+    }
+    resize += 2 * padding;
+    cv::Mat paddingSrc = makePadding(imgBGR, padding);
+    ScaleParam s = getScaleParam(paddingSrc, resize);
+
+    DetectCropNativeResult nativeRes = ocrLite->detectAndCrop(
+            paddingSrc, s, boxScoreThresh, boxThresh, unClipRatio);
+
+    jclass bitmapCls = env->FindClass("android/graphics/Bitmap");
+    jclass configCls = env->FindClass("android/graphics/Bitmap$Config");
+    jfieldID argbField = env->GetStaticFieldID(configCls, "ARGB_8888",
+                                               "Landroid/graphics/Bitmap$Config;");
+    jobject argbConfig = env->GetStaticObjectField(configCls, argbField);
+    jmethodID createBitmapMid = env->GetStaticMethodID(
+            bitmapCls, "createBitmap",
+            "(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;");
+
+    jsize cropCount = static_cast<jsize>(nativeRes.partImages.size());
+    jobjectArray bmpArray = env->NewObjectArray(cropCount, bitmapCls, nullptr);
+
+    for (jsize i = 0; i < cropCount; ++i) {
+        cv::Mat &partBgr = nativeRes.partImages[i];
+        if (partBgr.empty() || partBgr.cols <= 0 || partBgr.rows <= 0) {
+            continue;
+        }
+        cv::Mat partRgba;
+        cv::cvtColor(partBgr, partRgba, cv::COLOR_BGR2RGBA);
+        jobject cropBmp = env->CallStaticObjectMethod(
+                bitmapCls, createBitmapMid,
+                static_cast<jint>(partRgba.cols),
+                static_cast<jint>(partRgba.rows),
+                argbConfig);
+        matToBitmap(env, partRgba, cropBmp);
+        env->SetObjectArrayElement(bmpArray, i, cropBmp);
+        env->DeleteLocalRef(cropBmp);
+    }
+
+    jclass resCls = env->FindClass("com/benjaminwan/ocrlibrary/DetectCropResult");
+    jmethodID resCtor = env->GetMethodID(resCls, "<init>",
+                                         "(DD[Landroid/graphics/Bitmap;)V");
+    jobject resObj = env->NewObject(resCls, resCtor,
+                                    static_cast<jdouble>(nativeRes.dbNetTime),
+                                    static_cast<jdouble>(nativeRes.cropTime),
+                                    bmpArray);
+    return resObj;
+}
+
 extern "C" JNIEXPORT jdouble JNICALL
 Java_com_benjaminwan_ocrlibrary_OcrEngine_benchmark(JNIEnv *env, jobject thiz, jobject input,
                                                     jint loop) {

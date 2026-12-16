@@ -1,6 +1,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:name=".ReaderApp" android:label="读图 OCR" android:icon="@drawable/scan" android:theme="@style/ReaderTheme">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".ReaderApp"
+        android:label="读图 OCR"
+        android:icon="@drawable/scan"
+        android:theme="@style/ReaderTheme"
+        android:usesCleartextTraffic="true">
         <activity android:name=".ScanActivity" android:exported="false" />
+        <activity android:name=".BenchmarkActivity" android:exported="true" />
         <activity android:name=".HomeActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

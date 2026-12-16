@@ -18,6 +18,12 @@ data class OcrResult(
     var strRes: String
 ) : Parcelable, OcrOutput()
 
+data class DetectCropResult(
+    val dbNetTime: Double,
+    val cropTime: Double,
+    val crops: Array<Bitmap>
+)
+
 @Parcelize
 data class Point(var x: Int, var y: Int) : Parcelable
 

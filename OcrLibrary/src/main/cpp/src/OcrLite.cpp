@@ -157,3 +157,19 @@ OcrResult OcrLite::detect(cv::Mat &src, cv::Rect &originRect, ScaleParam &scale,
 
     return OcrResult{dbNetTime, textBlocks, textBoxImg, fullTime, strRes};
 }
+
+DetectCropNativeResult OcrLite::detectAndCrop(cv::Mat &src, ScaleParam &scale,
+                                              float boxScoreThresh, float boxThresh,
+                                              float unClipRatio) {
+    double tDetStart = getCurrentTime();
+    std::vector<TextBox> textBoxes = dbNet.getTextBoxes(src, scale, boxScoreThresh, boxThresh, unClipRatio);
+    double tDetEnd = getCurrentTime();
+    double dbNetTime = tDetEnd - tDetStart;
+
+    double tCropStart = getCurrentTime();
+    std::vector<cv::Mat> partImages = getPartImages(src, textBoxes);
+    double tCropEnd = getCurrentTime();
+    double cropTime = tCropEnd - tCropStart;
+
+    return DetectCropNativeResult{dbNetTime, cropTime, partImages};
+}

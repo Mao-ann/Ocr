@@ -8,6 +8,12 @@
 #include "AngleNet.h"
 #include "CrnnNet.h"
 
+struct DetectCropNativeResult {
+    double dbNetTime;
+    double cropTime;
+    std::vector<cv::Mat> partImages;
+};
+
 class OcrLite {
 public:
     OcrLite();
@@ -24,6 +30,10 @@ public:
     OcrResult detect(cv::Mat &src, cv::Rect &originRect, ScaleParam &scale,
                      float boxScoreThresh, float boxThresh,
                      float unClipRatio, bool doAngle, bool mostAngle);
+
+    DetectCropNativeResult detectAndCrop(cv::Mat &src, ScaleParam &scale,
+                                         float boxScoreThresh, float boxThresh,
+                                         float unClipRatio);
 
 private:
     bool isLOG = true;

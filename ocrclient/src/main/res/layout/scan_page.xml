@@ -53,30 +53,105 @@
                     android:id="@+id/local"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="本地检测"
+                    android:text="本地检测 (P0)"
                     android:checked="true" />
                 <RadioButton
                     android:id="@+id/cloud"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="云端检测" />
+                    android:text="云端检测 (P1)" />
                 <RadioButton
                     android:id="@+id/hybrid"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="混合检测" />
+                    android:text="混合检测 (P2)" />
                 <RadioButton
                     android:id="@+id/automatic"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="动态决策" />
+                    android:text="动态决策 (P3)" />
             </RadioGroup>
             <TextView
                 android:id="@+id/availability"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingVertical="4dp"
                 android:textColor="#176555"
                 android:accessibilityLiveRegion="polite" />
+            <Button
+                android:id="@+id/expandServer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="展开服务器与网络设置" />
+            <LinearLayout
+                android:id="@+id/serverPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#E7EEE9"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="服务器地址 (ECS / 限速代理端口)"
+                    android:textStyle="bold"
+                    android:paddingBottom="4dp" />
+                <EditText
+                    android:id="@+id/serverUrlInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="http://8.138.218.201:8000"
+                    android:inputType="textUri"
+                    android:singleLine="true" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp">
+                    <Button
+                        android:id="@+id/presetDirect"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="直连"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/presetN1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="N1"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/presetN2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="N2"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/presetN3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="N3"
+                        android:textSize="12sp" />
+                </LinearLayout>
+                <Button
+                    android:id="@+id/probeServer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="测试连接并探测网络 (RTT / 带宽)" />
+                <TextView
+                    android:id="@+id/probeStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="13sp"
+                    android:textColor="#182D28"
+                    android:paddingTop="4dp" />
+            </LinearLayout>
             <Button
                 android:id="@+id/expand"
                 android:layout_width="match_parent"
@@ -160,6 +235,15 @@
             android:orientation="vertical"
             android:visibility="gone">
             <TextView
+                android:id="@+id/metricsDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#E7EEE9"
+                android:padding="12dp"
+                android:textSize="13sp"
+                android:textColor="#182D28"
+                android:layout_marginBottom="12dp" />
+            <TextView
                 android:id="@+id/recognizedText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -167,10 +251,15 @@
                 android:textIsSelectable="true"
                 android:paddingBottom="16dp" />
             <Button
+                android:id="@+id/copyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="复制识别文字" />
+            <Button
                 android:id="@+id/again"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="调整参数并重新识别" />
+                android:text="调整模式 / 参数并重新识别" />
         </LinearLayout>
         <Button
             android:id="@+id/back"

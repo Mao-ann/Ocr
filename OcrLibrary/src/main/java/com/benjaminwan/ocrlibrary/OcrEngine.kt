@@ -13,10 +13,10 @@ class OcrEngine(context: Context) {
         System.loadLibrary("RapidOcr")
         val ret = init(
             context.assets, numThread,
-            "ch_PP-OCRv3_det_infer.onnx",
+            "ch_PP-OCRv5_det_mobile.onnx",
             "ch_ppocr_mobile_v2.0_cls_infer.onnx",
-            "ch_PP-OCRv3_rec_infer.onnx",
-            "ppocr_keys_v1.txt"
+            "ch_PP-OCRv5_rec_mobile.onnx",
+            "ppocrv5_dict.txt"
         )
         if (!ret) throw IllegalArgumentException()
     }
@@ -35,6 +35,12 @@ class OcrEngine(context: Context) {
             unClipRatio, doAngle, mostAngle
         )
 
+    fun detectAndCrop(input: Bitmap, maxSideLen: Int): DetectCropResult =
+        detectAndCrop(
+            input, padding, maxSideLen,
+            boxScoreThresh, boxThresh, unClipRatio
+        )
+
     external fun init(
         assetManager: AssetManager,
         numThread: Int, detName: String,
@@ -46,6 +52,11 @@ class OcrEngine(context: Context) {
         boxScoreThresh: Float, boxThresh: Float,
         unClipRatio: Float, doAngle: Boolean, mostAngle: Boolean
     ): OcrResult
+
+    external fun detectAndCrop(
+        input: Bitmap, padding: Int, maxSideLen: Int,
+        boxScoreThresh: Float, boxThresh: Float, unClipRatio: Float
+    ): DetectCropResult
 
     external fun benchmark(input: Bitmap, loop: Int): Double
 
